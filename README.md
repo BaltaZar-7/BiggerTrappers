@@ -1,5 +1,5 @@
 # Bigger Trappers
-This mod expand Trapper's Cabin found in Mystery Lake to make it a little bigger in size.  
+This mod expands Trapper's Cabin found in Mystery Lake to make it a little bigger in size.  
 Interior and exterior is modified along 1 axis. (making it wider)   
 Tried to move all the loot to their new positions, but there are some bugs, odd placement, floating objects.  
 These bug only affect the first load as this is the one time when I move the furniture, gear items. After that, you can just move the stuff to their right place, this  mod wont do anything with them again.  
