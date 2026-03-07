@@ -100,7 +100,7 @@ namespace BiggerTrappers
                 trapdoor.transform.position = new Vector3(-1.925f, -0.0243f, 5.8003f);
             }
 
-            DebugHelper.Log("[BiggerTrappers] Cabin modified.");
+            DebugHelper.Log("[BiggerTrappers] Cabin modified.");           
         }
 
         // ============================================================
@@ -414,7 +414,7 @@ namespace BiggerTrappers
                 new Vector3(1.28f, -0.0061f, 2.9959f)
             );
             ObjectUtilities.MoveByExactName(
-                "CONTAINER_SafeB(1)",
+                "CONTAINER_SafeB (1)",
                 new Vector3(1.28f, -0.0061f, 2.9959f)
             );
             ObjectUtilities.MoveByExactName(
@@ -481,7 +481,7 @@ namespace BiggerTrappers
                 "GEAR_MagnifyingLens",
                 new Vector3(1.58f, -0.018f, 2.5624f)
             );
-            ObjectUtilities.MoveByExactName(
+            ObjectUtilities.MoveAllByExactNameWithYOffset(
                 "GEAR_CannedSardines",
                 new Vector3(1.335f, 0.3988f, 1.789f)
             );
