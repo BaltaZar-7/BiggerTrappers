@@ -1,4 +1,14 @@
-# BiggerTrappers
-
-
+# Bigger Trappers
+This mod expand Trapper's Cabin found in Mystery Lake to make it a little bigger in size.  
+Interior and exterior is modified along 1 axis. (making it wider)   
+Tried to move all the loot to their new positions, but there are some bugs, odd placement, floating objects.  
+These bug only affect the first load as this is the one time when I move the furniture, gear items.  
+# Installation
+Download and install dependancy mod: ModData  
+Download and place the dll file into your \Mods folder.  
+# Thank you for downloading!
+Special thanks to MooseMeat, who helped and gave me advices!
+Mod for The Long Dark game created by Hinterland Studios  
+Modtemplate by Digitalzombie  
+Made by BaltaZar  
 [![Github All Releases](https://img.shields.io/github/downloads/BaltaZar-7/BiggerTrappers/total.svg)]()
