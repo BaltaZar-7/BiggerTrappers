@@ -25,7 +25,7 @@ namespace BiggerTrappers
         {
             if (sceneName.ToLowerInvariant().Contains("boot") || sceneName.ToLowerInvariant().Contains("menu"))
             {
-                DebugHelper.Log("[BT] Session reset detected");
+                DebugHelper.Log("[BiggerTrappers] Session reset detected");
 
                 _currentRootRegion = "";
                 _loadedScenes.Clear();
@@ -43,11 +43,11 @@ namespace BiggerTrappers
                 _firstSceneAfterMenu = false;
                 _newGameDecisionLocked = true;
 
-                DebugHelper.Log($"[BT] First scene after menu: {sceneName}");
+                DebugHelper.Log($"[BiggerTrappers] First scene after menu: {sceneName}");
 
                 if (sceneName.Contains("SafeHouseA"))
                 {
-                    DebugHelper.Log("[BT] SafeHouseA was first scene after menu → enabling NEW GAME pipeline");
+                    DebugHelper.Log("[BiggerTrappers] SafeHouseA was first scene after menu → enabling NEW GAME pipeline");
                     _firstSceneWasSafeHouseA = true;
                 }
             }
@@ -55,7 +55,7 @@ namespace BiggerTrappers
             if (ShouldSkipScene(sceneName))
                 return;
 
-            DebugHelper.Log($"[BT] Scene detected: {sceneName}");
+            DebugHelper.Log($"[BiggerTrappers] Scene detected: {sceneName}");
 
             DetectNewRegion(sceneName);
 
@@ -84,7 +84,7 @@ namespace BiggerTrappers
 
             if (_currentRootRegion != region)
             {
-                DebugHelper.Log("[BT] New region detected → resetting state");
+                DebugHelper.Log("[BiggerTrappers] New region detected → resetting state");
 
                 _currentRootRegion = region;
 
@@ -108,7 +108,7 @@ namespace BiggerTrappers
 
             _exteriorStarted = true;
 
-            DebugHelper.Log("[BT] Exterior phase starting");
+            DebugHelper.Log("[BiggerTrappers] Exterior phase starting");
 
             MelonCoroutines.Start(ProcessExterior());
         }
@@ -120,7 +120,7 @@ namespace BiggerTrappers
             yield return null;
             yield return null;
 
-            DebugHelper.Log("[BT] Running exterior modification");
+            DebugHelper.Log("[BiggerTrappers] Running exterior modification");
 
             SafeHouseAModifier.ModifyExterior();
         }
@@ -153,7 +153,7 @@ namespace BiggerTrappers
             yield return WaitForPlayer();
             yield return null;
 
-            DebugHelper.Log("[BT] Running interior environment");
+            DebugHelper.Log("[BiggerTrappers] Running interior environment");
 
             SafeHouseAModifier.Process_Base();
             SafeHouseAModifier.Process_Sandbox();
@@ -182,12 +182,12 @@ namespace BiggerTrappers
             // When you spawn right into Trappers, then the gear items spawn way later, there is need for a different command
             if (!BT_SaveDataManager.SafeHouseAConverted && _firstSceneWasSafeHouseA)
             {
-                DebugHelper.Log("[BT] Starting NEW GAME gear phase");
+                DebugHelper.Log("[BiggerTrappers] Starting NEW GAME gear phase");
                 MelonCoroutines.Start(ProcessGearPhaseNewGame());
             }
             else
             {
-                DebugHelper.Log("[BT] Starting NORMAL gear phase");
+                DebugHelper.Log("[BiggerTrappers] Starting NORMAL gear phase");
                 MelonCoroutines.Start(ProcessGearPhase());
             }
         }
@@ -203,14 +203,14 @@ namespace BiggerTrappers
                 yield return new WaitForSeconds(1f);
             }
 
-            DebugHelper.Log("[BT] Running delayed gear modifications");
+            DebugHelper.Log("[BiggerTrappers] Running delayed gear modifications");
 
             SafeHouseAModifier.ModifyPlacedObjects();
             SafeHouseAModifier.ModifyPlacedObjectsSandbox();
             SafeHouseAModifier.ModifyLootSandbox();
             SafeHouseAModifier.ModifyPlacedObjectsDLC();
             BT_SaveDataManager.SafeHouseAConverted = true;
-            DebugHelper.Log("[BT] SafeHouseA marked as converted");
+            DebugHelper.Log("[BiggerTrappers] SafeHouseA marked as converted");
             MelonCoroutines.Start(DelayedSurvivalSave());
         }
 
@@ -221,11 +221,11 @@ namespace BiggerTrappers
 
             yield return WaitForSceneObjects();
 
-            DebugHelper.Log("[BT] Waiting for gear spawn stabilization (New Game)");
+            DebugHelper.Log("[BiggerTrappers] Waiting for gear spawn stabilization (New Game)");
 
             yield return WaitForGearSpawnExtended();
 
-            DebugHelper.Log("[BT] Running delayed gear modifications (New Game)");
+            DebugHelper.Log("[BiggerTrappers] Running delayed gear modifications (New Game)");
 
             SafeHouseAModifier.ModifyPlacedObjects();
             SafeHouseAModifier.ModifyPlacedObjectsSandbox();
@@ -234,7 +234,7 @@ namespace BiggerTrappers
 
             BT_SaveDataManager.SafeHouseAConverted = true;
 
-            DebugHelper.Log("[BT] SafeHouseA marked as converted");
+            DebugHelper.Log("[BiggerTrappers] SafeHouseA marked as converted");
             MelonCoroutines.Start(DelayedSurvivalSave());
         }
 
@@ -250,7 +250,7 @@ namespace BiggerTrappers
 
         private static IEnumerator WaitForSceneObjects()
         {
-            float timeout = 8f;
+            float timeout = 15f;
             float timer = 0f;
 
             while (GameObject.Find("INTERACTIVE_WorkBench") == null)
@@ -259,7 +259,7 @@ namespace BiggerTrappers
 
                 if (timer > timeout)
                 {
-                    MelonLogger.Warning("[BT] Scene object wait timeout.");
+                    MelonLogger.Warning("[BiggerTrappers] Scene object wait timeout.");
                     yield break;
                 }
 
@@ -307,7 +307,7 @@ namespace BiggerTrappers
                 yield return null;
             }
 
-            DebugHelper.Log("[BT] Gear spawn stabilized.");
+            DebugHelper.Log("[BiggerTrappers] Gear spawn stabilized.");
         }
 
         // ======================================================
@@ -327,7 +327,7 @@ namespace BiggerTrappers
         }
         private static IEnumerator WaitForGearSpawn()
         {
-            const float TIMEOUT = 15f;
+            const float TIMEOUT = 40f;
             float timer = 0f;
 
             while (timer < TIMEOUT)
@@ -336,7 +336,7 @@ namespace BiggerTrappers
 
                 if (gear != null && gear.Length > 0)
                 {
-                    DebugHelper.Log("[BT] Gear items detected → scene ready.");
+                    DebugHelper.Log("[BiggerTrappers] Gear items detected → scene ready.");
                     yield break;
                 }
 
@@ -344,7 +344,7 @@ namespace BiggerTrappers
                 yield return null;
             }
 
-            DebugHelper.Log("[BT] Gear wait timeout (continuing anyway).");
+            DebugHelper.Log("[BiggerTrappers] Gear wait timeout (continuing anyway).");
         }
         public static System.Collections.IEnumerator DelayedSurvivalSave()
         {

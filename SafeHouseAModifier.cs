@@ -1,7 +1,8 @@
 ﻿#nullable disable
-using System.Collections.Generic;
 using BiggerTrappers;
+using Il2Cpp;
 using MelonLoader;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace BiggerTrappers
@@ -14,15 +15,16 @@ namespace BiggerTrappers
 
         public static void Process_Base()
         {
-            DebugHelper.Log("[BT] Processing SafeHouseA");
+            DebugHelper.Log("[BiggerTrappers] Processing SafeHouseA");
 
             ModifyShadowCasters();
             ModifyLights();
+            ModifyDoorInside();
         }
 
         public static void Process_Sandbox()
         {
-            DebugHelper.Log("[BT] Processing SafeHouseA_SANDBOX");
+            DebugHelper.Log("[BiggerTrappers] Processing SafeHouseA_SANDBOX");
 
             ModifyCabin();
             ModifyWindow();
@@ -30,7 +32,7 @@ namespace BiggerTrappers
 
         public static void Process_DLC()
         {
-            DebugHelper.Log("[BT] Processing SafeHouseA_DLC01");
+            DebugHelper.Log("[BiggerTrappers] Processing SafeHouseA_DLC01");
         }
 
         // ============================================================
@@ -38,20 +40,41 @@ namespace BiggerTrappers
         // ============================================================
         public static void ModifyExterior()
         {
-            DebugHelper.Log("[BT] Processing Trappers' Exterior building");
+            // Building
+            DebugHelper.Log("[BiggerTrappers] Processing Trappers' Exterior building");
 
             GameObject exterior = GameObject.Find("STR_CabinAExteriorBase_Prefab");
 
             if (exterior == null)
             {
-                DebugHelper.Log("[BT] Exterior prefab not found.");
+                DebugHelper.Log("[BiggerTrappers] Exterior prefab not found.");
                 return;
             }
-
             exterior.transform.position = new Vector3(41.6214f, 15.0949f, 22.1625f);
             exterior.transform.localScale = new Vector3(1.5f, 1f, 1f);
 
-            DebugHelper.Log("[BT] Exterior modified.");
+            //Door
+            GameObject door2 = GameObject.Find("OBJ_DoorCabinEExterior_Prefab");
+
+            if (door2 == null)
+            {
+                DebugHelper.Log("[BiggerTrappers] Exterior Door prefab not found.");
+                return;
+            }
+            door2.transform.position = new Vector3(37.704f, 16.0614f, 27.0385f);
+            door2.transform.localScale = new Vector3(1f, 1f, 0.5f);
+
+            // Chimney Smoke
+            GameObject smoke = GameObject.Find("FX_SmokeChimneyA_prefab");
+
+            if (smoke == null)
+            {
+                DebugHelper.Log("[BiggerTrappers] Chimney smoke prefab not found.");
+                return;
+            }
+            smoke.transform.position = new Vector3(46.6782f, 22.8435f, 20.0988f);
+
+            DebugHelper.Log("[BiggerTrappers] Exterior modified.");
         }
 
         // ============================================================
@@ -63,7 +86,7 @@ namespace BiggerTrappers
             GameObject cabin = GameObject.Find("STC_CabinA2_Prefab");
             if (cabin == null)
             {
-                DebugHelper.Log("[BT] Cabin not found.");
+                DebugHelper.Log("[BiggerTrappers] Cabin not found.");
                 return;
             }
 
@@ -77,7 +100,7 @@ namespace BiggerTrappers
                 trapdoor.transform.position = new Vector3(-1.925f, -0.0243f, 5.8003f);
             }
 
-            DebugHelper.Log("[BT] Cabin modified.");
+            DebugHelper.Log("[BiggerTrappers] Cabin modified.");
         }
 
         // ============================================================
@@ -130,7 +153,7 @@ namespace BiggerTrappers
                 "fx dust"
             );
 
-            DebugHelper.Log("[BT] ShadowCasters disabled, Windows + FX repositioned.");
+            DebugHelper.Log("[BiggerTrappers] ShadowCasters disabled, Windows + FX repositioned.");
         }
 
         private static void ModifyLights()
@@ -265,11 +288,23 @@ namespace BiggerTrappers
             GameObject window = GameObject.Find("Obj_WindowCabinB_Prefab");
             if (window == null)
             {
-                DebugHelper.Log("[BT] window not found.");
+                DebugHelper.Log("[BiggerTrappers] window not found.");
                 return;
             }
             window.transform.localScale = new Vector3(1.6f, 1f, 1f);
             window.transform.position = new Vector3(-4.05f, 1.384f, -1.4226f);
+        }
+
+        private static void ModifyDoorInside()
+        {
+            GameObject door1 = GameObject.Find("Interactive_DoorCabinC_Prefab");
+            if (door1 == null)
+            {
+                DebugHelper.Log("[BiggerTrappers] Inside door not found.");
+                return;
+            }
+            door1.transform.position = new Vector3(-6f, -0.0277f, -0.5947f);
+            door1.transform.localScale = new Vector3(1f, 1f, 0.5f);
         }
 
         // ============================================================
@@ -379,6 +414,10 @@ namespace BiggerTrappers
                 new Vector3(1.28f, -0.0061f, 2.9959f)
             );
             ObjectUtilities.MoveByExactName(
+                "CONTAINER_SafeB(1)",
+                new Vector3(1.28f, -0.0061f, 2.9959f)
+            );
+            ObjectUtilities.MoveByExactName(
                 "INTERACTIVE_SafehouseBed",
                 new Vector3(1f, -0.002f, 7.731f)
             );
@@ -388,7 +427,11 @@ namespace BiggerTrappers
             );
             ObjectUtilities.MoveByExactName(
                 "OBJ_TableSinkA_Prefab",
-                new Vector3(0.68f, -0.0107f, 1.1262f)
+                new Vector3(-1.52f, - 0.0107f, 1.1262f)
+            );
+            ObjectUtilities.MoveByExactName(
+                "Obj_ShelveC_Prefab",
+                new Vector3(1f, -0.0256f, 1.7112f)
             );
         }
         //GEAR ITEMS
@@ -404,15 +447,27 @@ namespace BiggerTrappers
             );
             ObjectUtilities.MoveByExactName(
                 "GEAR_RifleCleaningKit",
-                new Vector3(0.18f, 0.798f, 0.811f)
+                new Vector3(-1.52f, 0.798f, 0.811f)
             );
+            ObjectUtilities.MoveByExactName(
+               "GEAR_CoffeeTin",
+               new Vector3(0.981f, 0.762f, 1.314f)
+           );
             ObjectUtilities.MoveByExactName(
                 "GEAR_CoffeeCup",
                 new Vector3(-4.8976f, 0.7923f, 8.1735f)
-            );           
+            );
+            ObjectUtilities.MoveByExactName(
+                "GEAR_GreenTeaPackage",
+                new Vector3(1.047f, 0.075f, 1.928f)
+            );
             ObjectUtilities.MoveByExactName(
                 "GEAR_SewingKit",
                 new Vector3(0.6735f, -0.021f, 4.5686f)
+            );
+            ObjectUtilities.MoveByExactName(
+                "GEAR_CanOpener",
+                new Vector3(0.6979f, 0.403f, 1.4447f)
             );
             ObjectUtilities.MoveByExactName(
                 "GEAR_SimpleTools",
@@ -425,7 +480,51 @@ namespace BiggerTrappers
             ObjectUtilities.MoveByExactName(
                 "GEAR_MagnifyingLens",
                 new Vector3(1.58f, -0.018f, 2.5624f)
-            );           
+            );
+            ObjectUtilities.MoveByExactName(
+                "GEAR_CannedSardines",
+                new Vector3(1.335f, 0.3988f, 1.789f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_CondensedMilk",
+                new Vector3(0.942f, 0.398f, 1.861f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_PeanutButter",
+                new Vector3(1.095f, 0.4007f, 2.013f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_DogFood",
+                new Vector3(0.942f, 0.398f, 1.861f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_TomatoSoupCan",
+                new Vector3(0.995f, 0.4007f, 2.013f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_PinnacleCanPeaches",
+                new Vector3(1.295f, 0.4007f, 2.013f)
+            );
+            ObjectUtilities.MoveByExactName(
+               "GEAR_MapleSyrup",
+               new Vector3(0.895f, 0.4007f, 2.013f)
+            );
+            ObjectUtilities.MoveByExactName(
+               "GEAR_KetchupChips",
+               new Vector3(1.235f, 0.3988f, 1.789f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffsetStack(
+                "GEAR_CannedBeans",
+                new Vector3(1.295f, 0.4007f, 2.013f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffset(
+                "GEAR_Soda",
+                new Vector3(1.074f, 0.4339f, 1.8216f)
+            );
+            ObjectUtilities.MoveAllByExactNameWithYOffset(
+                "GEAR_SodaOrange",
+                new Vector3(-1.987f, 0.4048f, 8.6869f)
+            );
             ObjectUtilities.MoveAllByExactNameWithYOffset(
                 "GEAR_Newsprint",
                 new Vector3(0.693f, 0.6969f, 4.898f)
@@ -437,6 +536,10 @@ namespace BiggerTrappers
             ObjectUtilities.MoveByExactName(
                 "GEAR_Hammer",
                 new Vector3(0.5638f, 0.6969f, 4.7104f)
+            );
+            ObjectUtilities.MoveByExactName(
+                "GEAR_Knife",
+                new Vector3(0.65f, 0.695f, 6.113f)
             );
             ObjectUtilities.MoveAllByExactNameWithYOffset(
                 "GEAR_GranolaBar",
@@ -456,7 +559,7 @@ namespace BiggerTrappers
             );
             ObjectUtilities.MoveByExactName(
                "GEAR_Revolver",
-               new Vector3(0.539f, 0.819f, 1.091f)
+               new Vector3(-1.639f, 0.819f, 1.091f)
             );
             ObjectUtilities.MoveByExactName(
                 "GEAR_Cloth",
@@ -577,7 +680,7 @@ namespace BiggerTrappers
             //ammobox3
             var singleammorevoAB3 = new Dictionary<int, (Vector3, Vector3, Vector3?)>
             {
-                { 1, (new Vector3(-1.944f, -0.0206f, 1.253f), new Vector3(-0, 51.848f, -0), null) },
+                { 1, (new Vector3(-1.944f, -0.0206f, 1.153f), new Vector3(-0, 51.848f, -0), null) },
                 { 2, (new Vector3(-5.068f, -0.0206f, 4.804f), new Vector3(-0, 51.848f, -0), null) }
             };
 
@@ -614,7 +717,7 @@ namespace BiggerTrappers
 
             var cupA = new Dictionary<int, (Vector3, Vector3, Vector3?)>
             {
-                { 15, (new Vector3(0.7799f, 0.8124f, 1.0694f), new Vector3(-0, 0, 0), null) },
+                { 15, (new Vector3(-1.2197f, 0.8124f, 1.2203f), new Vector3(-0, 0, 0), null) },
                 { 17, (new Vector3(-5.445f, 1.6594f, 6.767f), new Vector3(0, 0, 0), null) },
                 { 19, (new Vector3(-5.513f, 1.6594f, 6.6303f), new Vector3(0, 0, 0), null) }
             };
@@ -625,6 +728,25 @@ namespace BiggerTrappers
                 cupA,
                 "cupA"
             );
+
+            // Couldnt move the lantern, so we remove it to prevent it floating around
+            GameObject lampObj = GameObject.Find("GEAR_KeroseneLampB");
+            if (lampObj == null)
+                return;
+
+            GearItem gear = lampObj.GetComponent<GearItem>();
+            if (gear == null)
+                return;
+
+            if (gear.m_HasBeenEquippedAndUsed ||
+                gear.m_BeenInPlayerInventory ||
+                gear.m_InPlayerInventory ||
+                gear.m_ItemLooted)
+                return;
+
+            GameObject.Destroy(lampObj);
+
+            DebugHelper.Log("[BiggerTrappers] Removed Kerosene Lamp B");
         }
         //SCENE - DLC
         public static void ModifyPlacedObjectsDLC()
@@ -635,7 +757,7 @@ namespace BiggerTrappers
 
             ObjectUtilities.MoveByExactName(
                "GEAR_FilmBoxSepia",
-               new Vector3(0.4161f, 0.8018f, 1.1306f)
+               new Vector3(-1.5839f, 0.8018f, 1.1306f)
             );
             ObjectUtilities.MoveByExactName(
                "GEAR_FilmBoxColour",
@@ -657,17 +779,9 @@ namespace BiggerTrappers
                "GEAR_Flour",
                new Vector3(-2.332f, 1.544f, 0.063f)
             );
-            GameObject broth = GameObject.Find("GEAR_Broth");
-
-            if (broth == null)
-            {
-                DebugHelper.Log("[BT] Broth not found.");
-                return;
-            }
-
-            broth.transform.SetPositionAndRotation(
-                new Vector3(-2.332f, 1.544f, 0.063f),
-                Quaternion.Euler(0f, 155.311f, 0f)
+            ObjectUtilities.MoveByExactName(
+               "GEAR_Broth",
+               new Vector3(-2.332f, 1.544f, 0.063f)
             );
         }
     }

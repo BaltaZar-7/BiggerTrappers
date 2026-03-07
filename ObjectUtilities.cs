@@ -52,7 +52,7 @@ namespace BiggerTrappers
             {
                 if (go.name.Contains("(PLACED)"))
                 {
-                    DebugHelper.Log("[BT] PLACED object detected → skipping initial furniture reposition.");
+                    DebugHelper.Log("[BiggerTrappers] PLACED object detected → skipping initial furniture reposition.");
 
                     // Save to moddata, no more scan
                     BT_SaveDataManager.SafeHouseAConverted = true;
@@ -99,17 +99,17 @@ namespace BiggerTrappers
 
                 go.transform.position = newPos;
 
-                DebugHelper.Log($"[BT] Moved {objectName}");
+                DebugHelper.Log($"[BiggerTrappers] Moved {objectName}");
                 return;
             }
 
-            DebugHelper.Log($"[BT] {objectName} not found!");
+            DebugHelper.Log($"[BiggerTrappers] {objectName} not found!");
         }
         // Stack items for gearitems if multiple spawn
         public static void MoveAllByExactNameWithYOffset(
             string objectName,
             Vector3 basePosition,
-            float yOffsetPerInstance = 0.02f)
+            float yOffsetPerInstance = 0.04f)
         {
             GameObject[] allObjects = GetAllObjects();
             int moved = 0;
@@ -135,9 +135,9 @@ namespace BiggerTrappers
             }
 
             if (moved > 0)
-                DebugHelper.Log($"[BT] Moved {moved} instances of {objectName} with Y offset.");
+                DebugHelper.Log($"[BiggerTrappers] Moved {moved} instances of {objectName} with Y offset.");
             else
-                DebugHelper.Log($"[BT] No valid instances found for {objectName}");
+                DebugHelper.Log($"[BiggerTrappers] No valid instances found for {objectName}");
         }
         // Stack items for gearitems if multiple spawn (bigger offset)
         public static void MoveAllByExactNameWithYOffsetStack(
@@ -169,9 +169,9 @@ namespace BiggerTrappers
             }
 
             if (moved > 0)
-                DebugHelper.Log($"[BT] Moved {moved} instances of {objectName} with Y offset.");
+                DebugHelper.Log($"[BiggerTrappers] Moved {moved} instances of {objectName} with Y offset.");
             else
-                DebugHelper.Log($"[BT] No valid instances found for {objectName}");
+                DebugHelper.Log($"[BiggerTrappers] No valid instances found for {objectName}");
         }
         // ============================================================
         // CHILD SPAWNER REPOSITION (position + rotation + optional scale)
@@ -260,7 +260,7 @@ namespace BiggerTrappers
                 }
             }
 
-            DebugHelper.Log($"[BT] Disabled {disabled} {childName}");
+            DebugHelper.Log($"[BiggerTrappers] Disabled {disabled} {childName}");
         }        
     }
 }

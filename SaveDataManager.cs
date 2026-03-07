@@ -30,7 +30,7 @@ namespace BiggerTrappers
             string json = JsonConvert.SerializeObject(data);
             ModData.Save(json, SUFFIX);
 
-            DebugHelper.Log("[BT] SaveData saved");
+            DebugHelper.Log("[BiggerTrappers] SaveData saved");
         }
 
         // ================= LOAD =================
@@ -50,7 +50,7 @@ namespace BiggerTrappers
 
             SafeHouseAConverted = data?.SafeHouseAConverted ?? false;
 
-            DebugHelper.Log($"[BT] SaveData loaded (Converted={SafeHouseAConverted})");
+            DebugHelper.Log($"[BiggerTrappers] SaveData loaded (Converted={SafeHouseAConverted})");
         }
 
         // ================= RESET =================
@@ -59,7 +59,7 @@ namespace BiggerTrappers
         {
             SafeHouseAConverted = false;
 
-            DebugHelper.Log("[BT] SaveData reset");
+            DebugHelper.Log("[BiggerTrappers] SaveData reset");
         }
     }
 

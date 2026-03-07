@@ -24,7 +24,7 @@ namespace BiggerTrappers
 
             delay += EXTRA_DELAY;
 
-            DebugHelper.Log($"[BT] FadeIn delayed by {EXTRA_DELAY}s");
+            DebugHelper.Log($"[BiggerTrappers] FadeIn delayed by {EXTRA_DELAY}s");
         }   
     }
 }
